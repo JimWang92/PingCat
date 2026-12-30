@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>PingCat · 你下班，猫接班</title>
+<title>PingCat · 产品故事与设计案例</title>
 <meta name="description" content="一个在公司办公网络里自用的 macOS 菜单栏工具，检查网络状态，在上网认证过期时自动重连。">
 <meta property="og:title" content="PingCat · 你下班，猫接班">
 <meta property="og:description" content="留在公司的 Mac，认证过期也能自动重连。">
@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://jimwang92.github.io/PingCat/">
 <link rel="icon" href="images/icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="case.css">
 <script src="gallery.js" defer></script>
 </head>
 <body>
@@ -20,12 +21,13 @@
 <svg class="pg-def" aria-hidden="true"><defs><symbol id="j-back" viewBox="0 0 24 24"><path d="M4 12h16m-9-7-7 7 7 7"/></symbol><symbol id="pc-plus" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15.2 15.2 21 21M10 7v6m-3-3h6"/></symbol></defs></svg>
 <article id="pg-pc" aria-label="PingCat · 公司办公网络自用工具">
  <div id="pc-story">
-  <section class="pc-main" aria-label="PingCat 夜间主视觉">
+  <section id="product" class="pc-main" aria-label="PingCat 夜间主视觉">
    <img class="pc-film" width="1774" height="887" src="images/office.webp" alt="入夜的办公室，一只三花猫把爪子搭在笔记本电脑前，桌边搁着绿色网线。">
    <div class="pc-brandline">
     <div class="pc-logotype"><span aria-hidden="true" class="pc-logo-mark"><svg viewBox="0 0 100 100"><path fill="currentColor" fill-rule="evenodd" d="M50 19C44 19 39 19.6 34 21C27 15.8 18.3 10 12.8 10C8.8 10 7.1 21.3 7.8 30.5C8 34 8.4 37 9.4 40.1C5.8 46.1 4 51.8 4 59C4 79 23 90.5 50 90.5C77 90.5 96 79 96 59C96 51.8 94.2 46.1 90.6 40.1C91.6 37 92 34 92.2 30.5C92.9 21.3 91.2 10 87.2 10C81.7 10 73 15.8 66 21C61 19.6 56 19 50 19ZM33 46H33A6 6 0 0 1 39 52V59A6 6 0 0 1 33 65H33A6 6 0 0 1 27 59V52A6 6 0 0 1 33 46ZM67 46H67A6 6 0 0 1 73 52V59A6 6 0 0 1 67 65H67A6 6 0 0 1 61 59V52A6 6 0 0 1 67 46Z"/></svg></span>PingCat</div>
     <span class="pc-scope">公司办公网络 · 个人自用</span>
    </div>
+   <a class="pc-study-link" href="#pc-case">设计与验证 <span aria-hidden="true">↓</span></a>
    <div class="pc-titleblock">
     <h1><span class="pc-twoline" id="pc-line-1">你下班，</span><span id="pc-line-2">猫接班</span><i class="pc-period" aria-hidden="true"></i></h1>
     <p><span class="pc-twoline">留在公司的 Mac，</span><span class="pc-keep">认证过期也能自动重连。</span></p>
@@ -93,8 +95,101 @@
   </section>
   <footer class="pc-colophon">
    <div class="pc-disclosure"><span class="pc-meta">PingCat 1.4.0</span><span>·</span><span>macOS 14 及以上</span><span>·</span><span>Apple 芯片</span></div>
-   <nav class="pc-site-links"><a class="pg-back" href="https://github.com/JimWang92/PingCat">项目介绍 ↗</a><a class="pg-back" href="https://github.com/JimWang92">个人主页 ↗</a></nav>
+   <nav class="pc-site-links"><a class="pg-back" href="#pc-case">阅读完整案例 ↓</a><a class="pg-back" href="https://github.com/JimWang92/PingCat">项目介绍 ↗</a><a class="pg-back" href="https://github.com/JimWang92">个人主页 ↗</a></nav>
   </footer>
+<article id="pc-case" aria-label="PingCat 设计与验证">
+<header class="study-head">
+<a href="#product">↑ PingCat　/　产品故事</a>
+<h2>掉线之后，谁来做决定？</h2>
+<p class="brief">我想让留在工位上的 Mac 自己恢复上网，也想让它知道什么时候该停。</p>
+<p>我是一名设计师出身的产品经理。PingCat 是我为公司办公网络做的自用工具。我负责定义问题、设计交互、划定自动化边界和验收版本。Codex 协助实现、编写测试和分析日志。我会从另一台设备退出上网认证，再检查锁屏中的 Mac 能不能自己恢复。</p>
+</header>
+<div class="study-columns">
+<nav class="study-nav" aria-label="案例章节">
+<a href="#diagnosis"><strong>01</strong> 问题拆解</a>
+<a href="#choices"><strong>02</strong> 设计取舍</a>
+<a href="#automation"><strong>03</strong> 实现思路</a>
+<a href="#timing"><strong>04</strong> 实测对照</a>
+<a href="#errors"><strong>05</strong> 异常处理</a>
+<a href="#validation"><strong>06</strong> 自动化验收</a>
+<a href="#limits"><strong>07</strong> 验证边界</a>
+</nav><div>
+<section class="part" id="diagnosis"><div class="kicker">01　问题拆解</div><h3>从一次断联说起</h3>
+<p>办公室的 Mac 还连着 Wi-Fi，手机却连不回来。原因之一是公司上网认证过期了。坐在电脑前只要点一次登录，离开工位后，远程连接一断，连这个按钮也够不着了。</p>
+<p>最初的想法是「断了就重连」。测试时我发现，一个网站打不开、上网认证失效、远程应用连不上，用户感受到的都是“断了”，但该做的事完全不同。我把“在线”拆成四个可以分别验证的问题。</p>
+<table class="checks"><thead><tr><th scope="col">要判断的事</th><th scope="col">依据</th><th scope="col">允许做的事</th></tr></thead><tbody>
+<tr><td data-lead="要判断的事">Mac 现在有网络吗？</td><td data-lead="依据">系统报告当前连接状态</td><td data-lead="允许做的事">断网时等网络恢复，不改网卡或 Wi-Fi</td></tr>
+<tr><td data-lead="要判断的事">需要重新登录吗？</td><td data-lead="依据">公司认证状态和核实过的登录页</td><td data-lead="允许做的事">开启守护且连续两次确认后，才提交一次</td></tr>
+<tr><td data-lead="要判断的事">外网恢复了吗？</td><td data-lead="依据">国内、国外分别抽查，异常组换站复查</td><td data-lead="允许做的事">显示故障范围，单个网站失败不触发登录</td></tr>
+<tr><td data-lead="要判断的事">手机连上了吗？</td><td data-lead="依据">要有远程会话本身的证据</td><td data-lead="允许做的事">当前只能确认应用运行、线路可达，手机端仍需单独验证</td></tr>
+</tbody></table>
+</section>
+<section class="part" id="choices"><div class="kicker">02　设计取舍</div><h3>为什么把三个开关减到两个</h3>
+<p>早期首页同时有「自动守护」「掉线自动重连」「锁屏后保持应用在线」。开了守护却关了重连，究竟在守什么？</p>
+<p>我把前两个开关合并。总开关决定是否自动恢复公司认证，子开关决定锁屏后是否维护应用。白天调试时，我可以放心关闭应用，PingCat 不会擅自把它打开。代价是人离开了、电脑却迟迟没锁屏时，应用维护也会等。</p>
+<ul><li><strong>点「连接」</strong>只处理这一次。临时上网不代表愿意一直自动重连。</li><li><strong>点「主动离线」</strong>先保存守护关闭，再请求注销。重启软件后仍尊重这个选择。</li><li><strong>只关守护</strong>保留现有登录，日常检测继续。关闭窗口也不会退出菜单栏程序。</li></ul>
+<p>菜单栏也拆成两种信息。猫脸表示助手在做什么，旁边的圆点表示外网状况。守护关闭、网络正常时，空心猫和绿点可以同时出现。</p>
+</section>
+<section class="part" id="automation"><div class="kicker">03　实现思路</div><h3>让软件自己恢复，需要几步</h3>
+<p>最早尝试自动填写网页时，登录框明明看得见，后台却经常找不到唯一可用的输入框。我让网页继续承担人工验证，日常登录则通过公司认证接口提交。为确认查询接口能区分登录和离线，我做了一次「在线 → 主动离线 → 重新连接」的实测，核对退出后多个时间点的返回结果。</p>
+<ol><li><strong>观察。</strong> 定时检查公司认证和外网。国内外各抽查一站，异常时换同组另一站复查。网络切换后，上一轮的结果失效。</li><li><strong>确认。</strong> 公司系统明确要求登录时，核实登录页，等 10 秒再确认。认证状态不明时，需要更多证据，不能只靠某个站点的结果下判断。</li><li><strong>执行。</strong> 确认守护仍开启、账号和入口匹配，再提交一次。提交前就记下这次尝试，避免中途重启后重复发送。</li><li><strong>复核。</strong> 重新查询认证状态，同时检查外网。公司已登录且至少一个外站可访问，才记录恢复成功。两组外站都可达，菜单栏才显示绿点。</li></ol>
+<p>应用维护还有一个顺序。锁屏后沿用原来的定时检查，先按设置启动代理应用，确认外网和所需线路可用后再启动远程工作应用。人一解锁，就停止新的干预。</p>
+</section>
+<section class="part" id="timing"><div class="kicker">04　实测对照</div><h3>从 37.2 秒到 15.9 秒</h3>
+<p>旧流程里，外站响应慢时，公司系统已经明确要求登录，软件还要等外站查完。我把两项检查改为同时进行。认证证据明确时先推进重连，保留 10 秒的二次确认。提交后再重新查认证和外网，之前的结果不能拿来证明成功。</p>
+<figure class="measure">
+  <h4>从发现掉线到确认恢复</h4>
+  <div class="barline"><span>调整前</span><i style="width:100%" aria-hidden="true"></i><b>37.2 秒</b></div>
+  <div class="barline after"><span>调整后</span><i style="width:42.74%" aria-hidden="true"></i><b>15.9 秒</b></div>
+  <figcaption>两次锁屏实测，各提交一次账号。每个版本各取一个样本。</figcaption>
+</figure>
+<table class="times"><thead><tr><th scope="col">锁屏实测</th><th scope="col">调整前 · build36</th><th scope="col">调整后 · build37</th></tr></thead><tbody>
+<tr><td data-lead="锁屏实测">首次核实登录页</td><td data-lead="调整前 · build36">11.0 秒</td><td data-lead="调整后 · build37">1.0 秒</td></tr>
+<tr><td data-lead="锁屏实测">收到成功回执</td><td data-lead="调整前 · build36">34.8 秒</td><td data-lead="调整后 · build37">13.4 秒</td></tr>
+<tr><td data-lead="锁屏实测">双重复查通过</td><td data-lead="调整前 · build36"><strong>37.2 秒</strong></td><td data-lead="调整后 · build37"><strong>15.9 秒</strong></td></tr>
+</tbody></table>
+<p>两次复查完成时间相差约 21.3 秒，软件都只提交了一次账号。调整后的日志里，两次确认都在外站还没查完时继续执行。这是判断修改生效的直接依据。</p>
+<p>各列从第一次明确发现认证失效开始计时，不含掉线到下一次定时检查之间的等待。每版各取一次锁屏实测，网络条件可能不同，不能据此推算长期平均耗时或成功率。</p>
+</section>
+<section class="part" id="errors"><div class="kicker">05　异常处理</div><h3>哪些异常能自动处理？</h3>
+<table class="rulings"><thead><tr><th scope="col">遇到的情况</th><th scope="col">PingCat 怎么处理</th><th scope="col">这样做的原因</th></tr></thead><tbody>
+<tr><td data-lead="遇到的情况">公司状态查询没有明确结论</td><td data-lead="PingCat 怎么处理">结合连续的外网检查，必要时只读核实登录页</td><td data-lead="这样做的原因">查询失败不能直接当作掉线</td></tr>
+<tr><td data-lead="遇到的情况">登录前遇到短暂超时</td><td data-lead="PingCat 怎么处理">有限次数复查，仍不明确就等下轮重新确认</td><td data-lead="这样做的原因">让临时故障有恢复机会</td></tr>
+<tr><td data-lead="遇到的情况">账号可能已提交，结果未知</td><td data-lead="PingCat 怎么处理">只复查，仍不明确就提示本人处理，重启也不自动重发</td><td data-lead="这样做的原因">防止同一次故障重复提交</td></tr>
+<tr><td data-lead="遇到的情况">验证码、账号被拒绝或页面异常</td><td data-lead="PingCat 怎么处理">暂停自动提交，保留人工处理入口</td><td data-lead="这样做的原因">把决定权交还给本人</td></tr>
+<tr><td data-lead="遇到的情况">检查途中换网</td><td data-lead="PingCat 怎么处理">旧结果作废，按当前连接重新判断</td><td data-lead="这样做的原因">避免迟到的结果覆盖新状态</td></tr>
+<tr><td data-lead="遇到的情况">用户正在手动登录</td><td data-lead="PingCat 怎么处理">让手动操作优先，后台不抢着提交</td><td data-lead="这样做的原因">避免两次登录互相干扰</td></tr>
+<tr><td data-lead="遇到的情况">主动离线时保存开关失败</td><td data-lead="PingCat 怎么处理">停止注销并提示本人</td><td data-lead="这样做的原因">避免刚注销就被仍开启的守护重新登录</td></tr>
+<tr><td data-lead="遇到的情况">锁屏后线路异常</td><td data-lead="PingCat 怎么处理">外网可用时，当前线路连续两轮都无法访问目标和对照站点，才按授权尝试同地区候选或已配置的保底选项</td><td data-lead="这样做的原因">不凭一次失败就切换</td></tr>
+<tr><td data-lead="遇到的情况">换线过程中用户解锁或改选</td><td data-lead="PingCat 怎么处理">停止后续切换，核对最新状态</td><td data-lead="这样做的原因">避免旧任务覆盖手动选择</td></tr>
+<tr><td data-lead="遇到的情况">线路恢复但应用已在运行</td><td data-lead="PingCat 怎么处理">等待应用自行重连，不强制重启</td><td data-lead="这样做的原因">保护用户正在进行的工作</td></tr>
+</tbody></table>
+</section>
+<section class="part" id="validation"><div class="kicker">06　自动化验收</div><h3>自动化怎么验收</h3>
+<p>我先提出可验证的预期，再让 Codex 把它们变成离线测试。比如在下面三种场景中，同一个“请求迟迟不返回”，正确处理方式并不相同。</p>
+<table class="checks"><thead><tr><th scope="col">模拟条件</th><th scope="col">我要求看到的结果</th><th scope="col">离线验证</th></tr></thead><tbody>
+<tr><td data-lead="模拟条件">登录前外站一直没响应，公司已明确要求登录</td><td data-lead="我要求看到的结果">仍按时二次确认，满足条件后只提交一次</td><td data-lead="离线验证">通过</td></tr>
+<tr><td data-lead="模拟条件">提交后外网检查迟迟没有结果</td><td data-lead="我要求看到的结果">继续保护已提交的账号，不提前宣告恢复</td><td data-lead="离线验证">通过</td></tr>
+<tr><td data-lead="模拟条件">检查中途换网，旧网络的结果这时才回来</td><td data-lead="我要求看到的结果">丢弃旧结果，重新判断当前网络</td><td data-lead="离线验证">通过</td></tr>
+</tbody></table>
+<p>我让两个 Codex 会话分别处理界面和恢复逻辑，再合到同一个验收版本。另一个会话独立复核了脱敏后的项目材料。我们逐条核对了五个发现，我决定先修正自检里“需要人工验证”却亮绿灯的提示。其余四项记录了触发条件，留待实测或出现兼容需求后再处理。</p>
+<p><strong>1.4.0 正式版通过了 270 项离线测试。</strong> 锁屏、真实掉线和应用启动另做实机验证。发布时，通用安装包与本机配置分开构建，检查包内没有个人配置，再把上传的文件下载回来比对，确认分发内容一致。</p>
+</section>
+<section class="part" id="limits"><div class="kicker">07　验证边界</div><h3>一次没有通过的验收</h3>
+<p>有一次，PingCat 的三步操作都成功了，手机却连不上。下面是把两边日志按同一个时间起点对齐后的结果。</p>
+<table class="timeline"><thead><tr><th scope="col">距首次发现掉线</th><th scope="col">现场观察</th></tr></thead><tbody>
+<tr><td data-lead="距首次发现掉线">约 16 秒</td><td data-lead="现场观察">公司认证和外网复查通过</td></tr>
+<tr><td data-lead="距首次发现掉线">约 82 秒</td><td data-lead="现场观察">两轮检查都发现当前线路异常，切换至保底组后目标网站可访问</td></tr>
+<tr><td data-lead="距首次发现掉线">约 83 秒</td><td data-lead="现场观察">远程工作应用启动</td></tr>
+<tr><td data-lead="距首次发现掉线">约 100 秒</td><td data-lead="现场观察">应用日志中出现远程连接请求被拒绝的记录（403）</td></tr>
+</tbody></table>
+<p>这些记录说明网站可访问和远程会话可用之间还有一步。仅凭这次记录无法确定拒绝原因。</p>
+<p>这次测试改变了我对保底线路的选择。我缩小了本机的候选范围，把无法确认用途的节点排除在外。这个调整仍要重新做一次完整的锁屏验证。</p>
+<p>我因此把验收拆成两层。<strong>电脑已恢复上网</strong>，要看认证和外网的新结果。<strong>人已经可以远程工作</strong>，还要看到真实会话连通。第二层目前没有自动验证，仍是后续要解决的问题。</p>
+</section>
+</div></div>
+<nav class="bottom-links"><a href="#product">↑ 返回产品故事</a><a href="https://github.com/JimWang92/PingCat">在 GitHub 上阅读 ↗</a></nav>
+</article>
  </div>
  <section class="pc-zoom" id="pc-zoom" aria-label="查看软件截图" hidden>
   <div class="pc-zoom-head">
