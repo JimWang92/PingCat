@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://jimwang92.github.io/PingCat/">
 <link rel="icon" href="images/icon.png">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="case.css?v=f62ad5f">
+<link rel="stylesheet" href="case.css?v=fc9d9d416">
 <script src="gallery.js" defer></script>
 </head>
 <body>
@@ -100,10 +100,79 @@
 <section id="pc-case" aria-labelledby="pc-design">
   <div class="pc-overview">
     <h2 id="pc-design">设计与验证</h2>
-    <p>我把三个开关减到两个。自动守护负责恢复上网认证，应用维护只在锁屏后介入。这样，白天我主动关掉的应用就不会被重新打开。</p>
-    <img width="640" height="254" style="max-width:100%;height:auto" src="images/recovery.svg" alt="自动守护同时检查公司认证和外网。仅外站异常就换站复查，认证失效则再次确认后重连，遇到人工验证就暂停并提示。">
-    <p>从发现掉线到确认恢复，先后检查用了 <strong>37.2 秒</strong>，同时检查用了 <strong>15.9 秒</strong>（锁屏实测，各一次）。</p>
-    <p class="pc-credit">我负责设计与验收，Codex 协助开发。1.4.0 通过了 270 项离线测试。</p>
+    <p>为了在离开公司后，仍能通过 Codex 官方远程连接访问工位上的 Mac，并继续处理 SSH 远程项目，我设计了两层守护机制。</p>
+    <p><strong>日常保持网络在线，锁屏后进一步维护远程工作环境。</strong>代理或应用异常时按需恢复，解锁后停止干预应用和线路。</p>
+    <div id="pc-remote-ready" lang="zh-CN">
+    <div class="map" role="img" aria-label="PingCat 开启自动守护后，定时并行检查公司认证和外网。外站异常换站复查，认证失效再次确认后才登录，遇到人工验证暂停并提示。锁屏且已开启应用维护时，按设置启动未运行的 Clash。外网可用后检查线路。正常保留原节点，连续两轮确认故障时优先切同地区节点，再尝试保底代理。已在自动组时由 Clash 选点。线路可用才自动启动未运行的 Codex，已运行则等待自行重连。线路未就绪就暂缓启动。解锁后停止应用维护，继续监测公司网络。">
+     <div class="node">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M50 19C44 19 39 19.6 34 21C27 15.8 18.3 10 12.8 10C8.8 10 7.1 21.3 7.8 30.5C8 34 8.4 37 9.4 40.1C5.8 46.1 4 51.8 4 59C4 79 23 90.5 50 90.5C77 90.5 96 79 96 59C96 51.8 94.2 46.1 90.6 40.1C91.6 37 92 34 92.2 30.5C92.9 21.3 91.2 10 87.2 10C81.7 10 73 15.8 66 21C61 19.6 56 19 50 19ZM33 46a6 6 0 0 1 6 6v7a6 6 0 0 1-12 0v-7a6 6 0 0 1 6-6ZM67 46a6 6 0 0 1 6 6v7a6 6 0 0 1-12 0v-7a6 6 0 0 1 6-6Z"/><circle cx="86" cy="83" r="15" fill="#b7eb63" stroke="#203345" stroke-width="6"/></svg>
+      自动守护 · 定时检查
+     </div>
+     <svg viewBox="0 0 600 40" class="line" preserveAspectRatio="none" aria-hidden="true">
+      <path class="live" d="M300 1V16H157Q150 16 150 23V37m-6-6 6 6 6-6M300 16H443Q450 16 450 23V37m-6-6 6 6 6-6"/>
+     </svg>
+     <div class="columns">
+      <div class="go">
+       <span class="when">无论是否锁屏</span>
+       <strong class="act">同时查认证和外网</strong>
+       <span class="why"><span>仅外站异常，换站复查</span><span>认证失效，复核后登录一次</span><span>需人工验证，暂停并提示</span></span>
+      </div>
+      <div class="go">
+       <span class="when">已锁屏且开启应用维护</span>
+       <strong class="act">检查 Clash 是否运行</strong>
+       <span class="why"><span>未运行时按设置自动启动</span><span>启动当轮不切换节点</span><span>解锁后停止干预应用</span></span>
+      </div>
+     </div>
+     <svg viewBox="0 0 600 40" class="line" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M150 2V11Q150 18 157 18H443Q450 18 450 11V2"/>
+      <path class="live" d="M300 18V37m-6-6 6 6 6-6"/>
+     </svg>
+     <div class="node">锁屏维护 · 检查 Clash 线路</div>
+     <div class="conditions">本轮外网可用后才检查，否则等下一轮</div>
+     <svg viewBox="0 0 600 40" class="line" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M100 37V23Q100 16 107 16H493Q500 16 500 23V37M94 31L100 37 106 31M494 31L500 37 506 31"/>
+      <path class="live" d="M300 2V37m-6-6 6 6 6-6"/>
+     </svg>
+     <div class="columns triple">
+      <div>
+       <span class="when">当前节点可用</span>
+       <strong class="act">保留原节点</strong>
+      </div>
+      <div class="go">
+       <span class="when">连续两轮异常</span>
+       <strong class="act">切换节点并复查</strong>
+       <span class="why">优先同地区，<br class="small">再试保底代理</span>
+      </div>
+      <div>
+       <span class="when">已在自动选择组</span>
+       <strong class="act">由 Clash 选点</strong>
+      </div>
+     </div>
+     <svg viewBox="0 0 600 40" class="line" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M100 2V11Q100 18 107 18H493Q500 18 500 11V2"/>
+      <path class="live" d="M300 2V37m-6-6 6 6 6-6"/>
+     </svg>
+     <div class="node">是否需要启动 Codex？</div>
+     <svg viewBox="0 0 600 40" class="line" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M100 37V23Q100 16 107 16H493Q500 16 500 23V37M94 31L100 37 106 31M494 31L500 37 506 31"/>
+      <path class="live" d="M300 0V37m-6-6 6 6 6-6"/>
+     </svg>
+     <div class="columns triple">
+      <div><span class="when">线路未就绪</span><strong class="act">暂缓启动</strong></div>
+      <div class="go"><span class="when">线路通、应用未开</span><strong class="act">自动启动 Codex</strong></div>
+      <div><span class="when">应用已运行</span><strong class="act">等待自行重连</strong></div>
+     </div>
+     <svg viewBox="0 0 600 40" class="line" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M100 2V11Q100 18 107 18H493Q500 18 500 11V2M300 2V37m-6-6 6 6 6-6"/>
+     </svg>
+     <div class="finish">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 10a8.7 8.7 0 0 0-14.8-4l-2.4 3M3 4v5h5M3.5 14a8.7 8.7 0 0 0 14.8 4l2.4-3M21 20v-5h-5"/></svg>
+      记录结果，继续监测
+     </div>
+    </div>
+    </div>
+    <p class="pc-result">两次锁屏实测中，从发现公司认证失效到确认网络恢复，先后检查用了 <strong>37.2 秒</strong>，同时检查用了 <strong>15.9 秒</strong>。正式版 1.4.0 通过了 <strong>270 项离线测试</strong>。</p>
+    <p class="pc-credit">PingCat 负责准备网络和应用环境，远程会话是否连通仍需单独验证。</p>
     <nav class="pc-return"><a href="#product">↑ 返回产品故事</a><a href="https://github.com/JimWang92/PingCat">GitHub ↗</a></nav>
   </div>
 </section>

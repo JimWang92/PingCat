@@ -8,10 +8,10 @@
 #pg-pc #pc-case{background:var(--pearl);color:var(--deep);padding:clamp(28px,5cqw,66px) var(--gutter) 24px}
 #pg-pc .pc-overview{width:100%;max-width:800px;margin:auto}
 #pg-pc #pc-case h2{font-size:clamp(24px,3.1cqw,40px);font-weight:660;letter-spacing:.02em;line-height:1.35}
-#pg-pc #pc-case p{margin:14px 0 0;color:var(--body);font-size:clamp(15px,1.7cqw,19px);letter-spacing:.02em;line-height:1.85;text-wrap:pretty}
-#pg-pc #pc-case strong{color:var(--deep);white-space:nowrap}
-#pg-pc #pc-case img{width:100%;height:auto;max-width:700px;display:block;margin:clamp(20px,3cqw,30px) auto}
-#pg-pc #pc-case .pc-credit{font-size:clamp(13px,1.3cqw,16px);color:var(--micro);margin-top:12px}
+#pg-pc #pc-case .pc-overview p{margin:14px 0 0;color:var(--body);font-size:clamp(15px,1.7cqw,19px);letter-spacing:.02em;line-height:1.85;text-wrap:pretty}
+#pg-pc #pc-case p strong{color:var(--deep)}
+#pg-pc #pc-case .pc-result strong{white-space:nowrap}
+#pg-pc #pc-case p.pc-credit{font-size:clamp(13px,1.3cqw,16px);color:var(--micro);margin-top:12px}
 #pg-pc .pc-return{display:flex;justify-content:space-between;border-top:1px solid var(--hairline);margin-top:24px;padding-top:15px;color:var(--signal);font-size:14px}
 #pg-pc .pc-return a{display:inline-flex;align-items:center;min-height:40px}
 @container pg (max-width:640px){
@@ -19,5 +19,44 @@
  #pg-pc .pc-site-links{flex-wrap:wrap;gap:7px 11px}
  #pg-pc .pc-site-links a{font-size:12px}
  #pg-pc #pc-case{padding-inline:4cqw}
- #pg-pc #pc-case img{width:100%;margin-inline:auto}
+}
+
+/* The same flow is rendered as a picture in the GitHub README. */
+#pc-remote-ready{width:100%;max-width:736px;margin:clamp(20px,3cqw,30px) auto;scroll-margin-top:16px}
+#pc-remote-ready{container:remoteReady / inline-size;--navy:#091725;--plate:#203345;--muted:#bbcad8;--wire:#8197ac;--green:#b7eb63;--white:#fffaf1;color:var(--white);background:var(--navy);border-radius:16px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#pc-remote-ready *{box-sizing:border-box}
+#pc-remote-ready .map{padding:4.1cqw 2cqw 3.7cqw;letter-spacing:.025em;font-size:clamp(14px,2.7cqw,22px);text-align:center;line-height:1.38}
+#pc-remote-ready .node{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:0 auto;padding:.54em 1.18em;background:var(--plate);gap:.55em;color:var(--white);border-radius:64px;font-size:1.06em;font-weight:620}
+#pc-remote-ready .mark{height:1.23em;width:1.23em;flex:none}
+#pc-remote-ready .line{display:block;fill:none;width:100%;height:clamp(30px,5.25cqw,42px);stroke:var(--wire);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#pc-remote-ready .line path{vector-effect:non-scaling-stroke}
+#pc-remote-ready .line .live{stroke:var(--green);stroke-width:2.05}
+#pc-remote-ready .columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:1.1cqw 0 1.45cqw;align-items:start}
+#pc-remote-ready .columns.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pc-remote-ready .when,#pc-remote-ready .act,#pc-remote-ready .why{display:block}
+#pc-remote-ready .when{color:var(--muted);font-size:.89em;line-height:1.4;font-weight:450}
+#pc-remote-ready .act{font-weight:620;color:var(--white);font-size:1.03em;line-height:1.35;margin-top:.3em}
+#pc-remote-ready .go .act{color:var(--green)}
+#pc-remote-ready .why{font-size:clamp(12px,2.08cqw,16px);color:var(--muted);line-height:1.68;margin:.53em 0 0;letter-spacing:.02em}
+#pc-remote-ready .why span{display:block}
+#pc-remote-ready .finish{color:var(--green);font-weight:600;font-size:.97em;display:flex;align-items:center;justify-content:center;gap:.45em;margin-top:.4em}
+#pc-remote-ready .finish svg{width:1.05em;height:1.05em}
+#pc-remote-ready .small{display:none}
+#pc-remote-ready .conditions{color:var(--muted);font-size:clamp(12px,2.05cqw,16px);margin:.48em 0 0;letter-spacing:.03em}
+@container remoteReady (max-width:520px){
+ #pc-remote-ready .map{padding:17px 1.2cqw 16px}
+ #pc-remote-ready .columns{padding:6px 0 8px}
+ #pc-remote-ready .node{font-size:clamp(14px,4.25cqw,18px);padding:.6em 1.1em}
+ #pc-remote-ready .when{font-size:clamp(11.8px,3.4cqw,15px)}
+ #pc-remote-ready .act{font-size:clamp(13px,3.9cqw,17px)}
+ #pc-remote-ready .why{font-size:clamp(11.6px,3.1cqw,14px);letter-spacing:0;line-height:1.57}
+ #pc-remote-ready .small{display:block}
+ #pc-remote-ready .line path{stroke-width:1.25}
+ #pc-remote-ready .line .live{stroke-width:1.65}
+ #pc-remote-ready .finish{font-size:clamp(13px,3.8cqw,17px)}
+}
+@container remoteReady (max-width:315px){
+ #pc-remote-ready .map{letter-spacing:0}
+ #pc-remote-ready .triple .act{font-size:4cqw}
+ #pc-remote-ready .triple .when{font-size:3.75cqw}
 }
