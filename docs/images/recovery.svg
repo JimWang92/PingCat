@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="254" viewBox="0 0 640 254" role="img" aria-labelledby="heading description" lang="zh-CN">
+  <title id="heading">PingCat 的自动守护逻辑</title>
+  <desc id="description">同时检查上网认证和外网。仅外站异常时换站复查。认证失效时，十秒后再次确认，仍需登录才重连。需要人工验证时停止自动提交。</desc>
+  <rect width="640" height="254" rx="16" fill="#091725"/>
+  <g fill="none" stroke="#8496a6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M320 76V98H118Q110 98 110 106V128M320 98H522Q530 98 530 106V128"/>
+    <path d="m104 122 6 6 6-6m408 0 6 6 6-6"/>
+    <path d="M320 76V128m-6-6 6 6 6-6" stroke="#b7eb63" stroke-width="2.4"/>
+  </g>
+  <g font-family="PingFang SC,Microsoft YaHei,Noto Sans CJK SC,sans-serif" text-anchor="middle">
+    <rect x="155" y="22" width="330" height="55" rx="27.5" fill="#203345"/>
+    <text x="320" y="58" font-size="25" font-weight="600" fill="#fffaf1">同时检查公司认证和外网</text>
+    <g fill="#bbcad8" font-size="22">
+      <text x="110" y="167">仅外站异常</text>
+      <text x="320" y="167">认证失效</text>
+      <text x="530" y="167">需人工验证</text>
+    </g>
+    <g fill="#fffaf1" font-size="25" font-weight="600">
+      <text x="110" y="211">换站复查</text>
+      <text x="320" y="211" fill="#b7eb63">再次确认后重连</text>
+      <text x="530" y="211">暂停并提示</text>
+    </g>
+  </g>
+</svg>

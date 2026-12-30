@@ -1,77 +1,22 @@
-/* The product story leads into a single, linkable case study. */
+/* The product story leads into a short design note. */
 #pg-pc .pc-main,#pg-pc .pc-off{width:100%}
 #pg-pc .pc-study-link{position:absolute;right:var(--gutter);top:10%;z-index:3;font:500 clamp(13px,1.35cqw,18px)/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.04em;color:#fff;padding:.36em .85em;background:#06121ebd;border:1px solid #ffffff6b;border-radius:50px}
 #pg-pc .pc-study-link:hover{background:#152d41;text-decoration:none}
 #pg-pc .pc-study-link span{color:var(--lime);margin-left:.35em}
 #pg-pc .pc-site-links a{min-height:36px;display:inline-flex;align-items:center}
-#pg-pc #pc-case{--c-ink:light-dark(#132527,#f8f6ee);--c-body:light-dark(#354747,#d6e1e1);--c-paper:light-dark(#fcfcf9,#111b25);--c-muted:light-dark(#566864,#b5c9c5);--c-edge:light-dark(#d6dfdc,#344451);--c-alt:light-dark(#eff4ee,#192832);--c-green:light-dark(#256747,#bbec75);color:var(--c-ink);background:var(--c-paper);letter-spacing:.025em;line-break:strict;overflow-wrap:anywhere}
-#pg-pc #pc-case .study-head{background:#07121f;color:#fffaf2;padding:6.4cqw 8cqw}
-#pg-pc #pc-case .study-head a{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#bbec75;letter-spacing:.11em;font-weight:550}
-#pg-pc #pc-case .study-head h2{font-size:clamp(30px,5.2cqw,70px);letter-spacing:.018em;line-height:1.22;margin:2.1cqw 0;padding:0;border:none;max-width:19em;text-wrap:balance}
-#pg-pc #pc-case .study-head p{color:#d2dee7;font-size:clamp(15px,1.75cqw,22px);max-width:40em;line-height:1.82;text-wrap:pretty}
-#pg-pc #pc-case .study-head .brief{color:#f2f6f8;font-size:clamp(16px,2.1cqw,27px);margin-bottom:14px}
-#pg-pc #pc-case .study-columns{display:grid;grid-template-columns:19% minmax(0,1fr);align-items:start;gap:5cqw;padding:0 7cqw 5.5cqw}
-#pg-pc #pc-case .study-nav{display:grid;gap:2px;position:sticky;top:12px;margin-top:4.1cqw;font-size:clamp(12px,1.34cqw,17px)}
-#pg-pc #pc-case .study-nav a{color:var(--c-body);padding:7px 0;display:flex;gap:.8em;align-items:baseline}
-#pg-pc #pc-case .study-nav strong{font-size:.87em;color:var(--c-green);font-weight:640;font-variant-numeric:tabular-nums}
-#pg-pc #pc-case .study-nav a:hover{color:var(--c-green)}
-#pg-pc #pc-case .part{padding:4.5cqw 0;border-bottom:1px solid var(--c-edge);font-size:clamp(15px,1.55cqw,20px);color:var(--c-body);line-height:1.88}
-#pg-pc #pc-case .part:last-child{border:none;padding-bottom:0}
-#pg-pc #pc-case .kicker{color:var(--c-green);font-weight:620;font-size:.84em;letter-spacing:.1em}
-#pg-pc #pc-case h3{font-size:clamp(23px,2.8cqw,38px);color:var(--c-ink);line-height:1.36;font-weight:650;margin:.36em 0 .75em;letter-spacing:.015em;text-wrap:pretty}
-#pg-pc #pc-case .part p{margin:.84em 0;text-wrap:pretty}
-#pg-pc #pc-case .part :is(ul,ol){margin:1em 0;padding-inline-start:1.6em;list-style-position:outside}
-#pg-pc #pc-case .part li{margin:.5em 0;padding-inline-start:.2em}
-#pg-pc #pc-case .part li::marker{font-weight:700;color:var(--c-green)}
-#pg-pc #pc-case strong{color:var(--c-ink);font-weight:650}
-#pg-pc #pc-case table{font-size:.91em;line-height:1.65;margin:1.6em 0;border-collapse:collapse;width:100%;color:var(--c-body);border-spacing:0}
-#pg-pc #pc-case :is(th,td){padding:.85em .8em;text-align:left;vertical-align:top;border-bottom:1px solid var(--c-edge)}
-#pg-pc #pc-case th{background:var(--c-alt);color:var(--c-ink);font-weight:640;white-space:normal}
-#pg-pc #pc-case td:first-child{color:var(--c-ink);font-weight:550}
-#pg-pc #pc-case .times :is(th,td):not(:first-child){font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-#pg-pc #pc-case .times tr:last-child td strong{color:var(--c-green)}
-#pg-pc #pc-case .times+p+p{font-size:.86em;color:var(--c-muted)}
-#pg-pc #pc-case .timeline :is(th,td):first-child{white-space:nowrap;color:var(--c-green)}
-#pg-pc #pc-case .rulings td:first-child{width:24%}
-#pg-pc #pc-case .rulings td:nth-child(2){width:46%}
-#pg-pc #pc-case .measure{background:#0d202a;padding:clamp(15px,3cqw,34px);color:#eef3f0;margin:1.2em 0;border-radius:12px}
-#pg-pc #pc-case .measure .barline{display:grid;grid-template-columns:4.6em minmax(0,1fr) 5em;align-items:center;column-gap:12px;margin:12px 0;font-size:.9em;font-variant-numeric:tabular-nums}
-#pg-pc #pc-case .measure .barline b{text-align:right;white-space:nowrap}
-#pg-pc #pc-case .measure i{display:block;height:12px;border-radius:2px;background:#9fb0c2}
-#pg-pc #pc-case .measure .after i{background:#bbec75}
-#pg-pc #pc-case .measure .after b{color:#bbec75}
-#pg-pc #pc-case .measure figcaption{font-size:.84em;color:#c7d6dd;line-height:1.6;margin-top:1em}
-#pg-pc #pc-case .measure h4{font-size:1em;line-height:1.55;margin:0 0 1em;font-weight:570}
-#pg-pc #pc-case .bottom-links{border-top:1px solid var(--c-edge);display:flex;justify-content:space-between;padding:1.6em 7cqw;color:var(--c-green);font-size:14px}
-#pg-pc #pc-case .part:target .kicker{font-weight:700}
-#pg-pc #pc-case .study-columns>*{min-width:0}
-@container pg (max-width:830px){
- #pg-pc #pc-case .study-columns{display:block;padding:0 6cqw 6cqw}
- #pg-pc #pc-case .study-nav{display:flex;position:static;flex-wrap:wrap;gap:4px 18px;margin:0;padding:14px 0;border-bottom:1px solid var(--c-edge)}
- #pg-pc #pc-case .study-nav a{font-size:13px;gap:5px;padding:5px 0}
- #pg-pc #pc-case .study-head{padding:7cqw 6cqw}
-}
+
+#pg-pc #pc-case{background:var(--pearl);color:var(--deep);padding:clamp(28px,5cqw,66px) var(--gutter) 24px}
+#pg-pc .pc-overview{width:100%;max-width:800px;margin:auto}
+#pg-pc #pc-case h2{font-size:clamp(24px,3.1cqw,40px);font-weight:660;letter-spacing:.02em;line-height:1.35}
+#pg-pc #pc-case p{margin:14px 0 0;color:var(--body);font-size:clamp(15px,1.7cqw,19px);letter-spacing:.02em;line-height:1.85;text-wrap:pretty}
+#pg-pc #pc-case strong{color:var(--deep);white-space:nowrap}
+#pg-pc #pc-case img{width:100%;height:auto;max-width:700px;display:block;margin:clamp(20px,3cqw,30px) auto}
+#pg-pc #pc-case .pc-credit{font-size:clamp(13px,1.3cqw,16px);color:var(--micro);margin-top:12px}
+#pg-pc .pc-return{display:flex;justify-content:space-between;border-top:1px solid var(--hairline);margin-top:24px;padding-top:15px;color:var(--signal);font-size:14px}
+#pg-pc .pc-return a{display:inline-flex;align-items:center;min-height:40px}
 @container pg (max-width:640px){
  #pg-pc .pc-study-link{top:auto;bottom:4%;font-size:12px;right:5%;padding:.45em .85em}
- #pg-pc #pc-case .study-head h2{margin:15px 0}
- #pg-pc #pc-case .part{padding:31px 0}
- #pg-pc #pc-case .part table:not(.times):not(.timeline),#pg-pc #pc-case .part table:not(.times):not(.timeline) tbody{display:block}
- #pg-pc #pc-case .part table:not(.times):not(.timeline) thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
- #pg-pc #pc-case .part table:not(.times):not(.timeline) tbody tr{display:block;padding:13px 0;border-top:1px solid var(--c-edge)}
- #pg-pc #pc-case .part table:not(.times):not(.timeline) td{border:none;display:block;width:auto;padding:2px 0;text-wrap:pretty}
- #pg-pc #pc-case .part table:not(.times):not(.timeline) td:first-child{font-size:1.1em;line-height:1.6;color:var(--c-green);font-weight:650}
- #pg-pc #pc-case .part table:not(.times):not(.timeline) td:last-child{color:var(--c-muted)}
- #pg-pc #pc-case .part table:not(.times):not(.timeline) td:not(:first-child):before{content:attr(data-lead) " · ";font-weight:600}
- #pg-pc #pc-case .part :is(.timeline,.times){font-size:13px;letter-spacing:0}
- #pg-pc #pc-case .part :is(.timeline,.times) :is(td,th){padding:.7em .35em}
- #pg-pc #pc-case .times th:not(:first-child){white-space:normal}
- #pg-pc #pc-case .measure .barline{grid-template-columns:3.9em minmax(0,1fr) 4.3em;gap:6px}
- #pg-pc #pc-case .study-nav{gap:3px 14px}
- #pg-pc #pc-case .study-head h2{font-size:clamp(23px,7cqw,32px)}
- #pg-pc #pc-case .times{table-layout:fixed}
- #pg-pc #pc-case .times th:first-child{width:40%}
- #pg-pc #pc-case .times th{overflow-wrap:normal}
  #pg-pc .pc-site-links{flex-wrap:wrap;gap:7px 11px}
  #pg-pc .pc-site-links a{font-size:12px}
- #pg-pc #pc-case .measure h4{text-wrap:balance}
+ #pg-pc #pc-case img{width:108%;max-width:none;margin-inline:-4%}
 }
