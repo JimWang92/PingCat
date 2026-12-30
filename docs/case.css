@@ -18,5 +18,6 @@
  #pg-pc .pc-study-link{top:auto;bottom:4%;font-size:12px;right:5%;padding:.45em .85em}
  #pg-pc .pc-site-links{flex-wrap:wrap;gap:7px 11px}
  #pg-pc .pc-site-links a{font-size:12px}
- #pg-pc #pc-case img{width:108%;max-width:none;margin-inline:-4%}
+ #pg-pc #pc-case{padding-inline:4cqw}
+ #pg-pc #pc-case img{width:100%;margin-inline:auto}
 }

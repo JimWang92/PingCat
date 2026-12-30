@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://jimwang92.github.io/PingCat/">
 <link rel="icon" href="images/icon.png">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="case.css?v=f62ad5f">
 <script src="gallery.js" defer></script>
 </head>
 <body>
@@ -101,7 +101,7 @@
   <div class="pc-overview">
     <h2 id="pc-design">设计与验证</h2>
     <p>我把三个开关减到两个。自动守护负责恢复上网认证，应用维护只在锁屏后介入。这样，白天我主动关掉的应用就不会被重新打开。</p>
-    <img width="640" height="254" src="images/recovery.svg" alt="自动守护同时检查公司认证和外网。仅外站异常就换站复查，认证失效则再次确认后重连，遇到人工验证就暂停并提示。">
+    <img width="640" height="254" style="max-width:100%;height:auto" src="images/recovery.svg" alt="自动守护同时检查公司认证和外网。仅外站异常就换站复查，认证失效则再次确认后重连，遇到人工验证就暂停并提示。">
     <p>从发现掉线到确认恢复，先后检查用了 <strong>37.2 秒</strong>，同时检查用了 <strong>15.9 秒</strong>（锁屏实测，各一次）。</p>
     <p class="pc-credit">我负责设计与验收，Codex 协助开发。1.4.0 通过了 270 项离线测试。</p>
     <nav class="pc-return"><a href="#product">↑ 返回产品故事</a><a href="https://github.com/JimWang92/PingCat">GitHub ↗</a></nav>
